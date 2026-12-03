@@ -59,7 +59,7 @@ const ACCENT = {
 }
 
 /* ============================================================
-   TechOrbit — symmetric tilted ellipse, slightly larger
+   TechOrbit — symmetric tilted ellipse
    ============================================================ */
 function TechOrbit({ items }) {
   const stageRef = useRef(null)
@@ -140,10 +140,6 @@ function TechOrbit({ items }) {
     document.addEventListener('pointercancel', onUp)
   }
 
-  /* ── GEOMETRY ──
-     rx bumped 0.40 → 0.43 (orbit wider)
-     ry/rx stays 135/430 ≈ 0.314 (still "tidur")
-     tilt stays −4° */
   const cx = size.w / 2
   const cy = size.h / 2
   const rx = size.w * 0.43
@@ -164,7 +160,6 @@ function TechOrbit({ items }) {
       aria-label="Technology stack orbit"
       className="relative h-full w-full cursor-grab touch-none select-none active:cursor-grabbing"
     >
-      {/* Symmetric tilted ellipse */}
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
         viewBox={`0 0 ${size.w || 1} ${size.h || 1}`}
@@ -191,7 +186,6 @@ function TechOrbit({ items }) {
         />
       </svg>
 
-      {/* Center label */}
       <div className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-4 text-center">
         <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gray-400 dark:text-slate-500">
           Stack
@@ -201,7 +195,6 @@ function TechOrbit({ items }) {
         </h3>
       </div>
 
-      {/* Orbiting icons — no box wrapper */}
       {items.map((item, i) => {
         const theta = angleOffset + (i / items.length) * Math.PI * 2
         const sinT = Math.sin(theta)
@@ -212,8 +205,7 @@ function TechOrbit({ items }) {
         const x = cx + rawX * cosTilt - rawY * sinTilt
         const y = cy + rawX * sinTilt + rawY * cosTilt
 
-        // Wider depth range → front looks noticeably larger, back smaller
-        const scale = 0.78 + (sinT + 1) * 0.18   // 0.78 .. 1.14
+        const scale = 0.78 + (sinT + 1) * 0.18
         const opacity = 0.55 + (sinT + 1) * 0.225
         const zIndex = Math.round((sinT + 1) * 25)
 
@@ -253,17 +245,16 @@ function TechOrbit({ items }) {
 }
 
 /* ============================================================
-   SoftSkillCard — compact, minimal
+   SoftSkillCard — compact, minimal (nomor dihapus)
    ============================================================ */
-function SoftSkillCard({ skill, index }) {
+function SoftSkillCard({ skill }) {
   const accent = ACCENT[skill.accent]
   return (
     <div className="flex h-full flex-col rounded-2xl border border-black/10 bg-gray-50 p-4 transition-colors hover:border-black/20 dark:border-white/10 dark:bg-[#12141c] dark:hover:border-white/20 sm:p-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center">
         <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${accent.badge}`}>
           {skill.badge}
         </span>
-        <span className="font-mono text-[10px] opacity-30">{String(index + 1).padStart(2, '0')}</span>
       </div>
 
       <h3 className="mt-2.5 text-sm font-bold tracking-tight sm:text-base">{skill.title}</h3>
@@ -321,7 +312,6 @@ export default function Skills() {
         </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-stretch">
-          {/* Left — orbit, slightly taller floor */}
           <Reveal delay={100} className="flex flex-col">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-bold tracking-tight">Tech Stack</h3>
@@ -334,11 +324,10 @@ export default function Skills() {
             </div>
           </Reveal>
 
-          {/* Right — 2 compact cards, auto-stretch via flex-1 */}
           <div className="flex flex-col gap-4">
             {SOFT_SKILLS.map((skill, i) => (
               <Reveal key={skill.title} delay={200 + i * 100} className="flex-1">
-                <SoftSkillCard skill={skill} index={i} />
+                <SoftSkillCard skill={skill} />
               </Reveal>
             ))}
           </div>
