@@ -1,217 +1,317 @@
+// src/components/sections/Skills.jsx
 import { useEffect, useRef, useState } from 'react'
 import LineBackground from '../ui/LineBackground'
 import Reveal from '../ui/Reveal'
 import useTypewriter from '../../hooks/useTypewriter'
 
 const TECH = [
-  {
-    name: 'HTML5',
-    group: 'Frontend',
-    glow: '#E34F26',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
-  },
-  {
-    name: 'CSS3',
-    group: 'Frontend',
-    glow: '#1572B6',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
-  },
-  {
-    name: 'Tailwind CSS',
-    group: 'Frontend',
-    glow: '#38BDF8',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-  },
-  {
-    name: 'JavaScript',
-    group: 'Frontend',
-    glow: '#F7DF1E',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
-  },
-  {
-    name: 'React',
-    group: 'Frontend',
-    glow: '#61DAFB',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
-  },
-  {
-    name: 'Node.js',
-    group: 'Backend',
-    glow: '#5FA04E',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
-  },
-  {
-    name: 'Express.js',
-    group: 'Backend',
-    glow: '#9CA3AF',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg',
-  },
-  {
-    name: 'PostgreSQL',
-    group: 'Database',
-    glow: '#336791',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
-  },
-  {
-    name: 'Neon',
-    group: 'Database',
-    glow: '#00E599',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-plain.svg',
-  },
-  {
-    name: 'Prisma ORM',
-    group: 'Database',
-    glow: '#5A67D8',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg',
-  },
-  {
-    name: 'Vercel',
-    group: 'Tools',
-    glow: '#ffffff',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
-  },
-  {
-    name: 'Git',
-    group: 'Tools',
-    glow: '#F05032',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
-  },
-  {
-    name: 'CLI',
-    group: 'Tools',
-    glow: '#22C55E',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg',
-  },
+  { name: 'HTML5', group: 'Frontend', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
+  { name: 'CSS3', group: 'Frontend', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
+  { name: 'Tailwind CSS', group: 'Frontend', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
+  { name: 'JavaScript', group: 'Frontend', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+  { name: 'React', group: 'Frontend', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+  { name: 'Next.js', group: 'Frontend', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
+  { name: 'Node.js', group: 'Backend', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
+  { name: 'Express.js', group: 'Backend', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg' },
+  { name: 'PostgreSQL', group: 'Database', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
+  { name: 'Neon', group: 'Database', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-plain.svg' },
+  { name: 'Prisma ORM', group: 'Database', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg' },
+  { name: 'Postman', group: 'Tools', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg' },
+  { name: 'Vercel', group: 'Tools', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg' },
+  { name: 'Git', group: 'Tools', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
+  { name: 'CLI', group: 'Tools', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg' },
 ]
-
-const GROUPS = ['All', 'Frontend', 'Backend', 'Database', 'Tools']
-const countOf = (g) => (g === 'All' ? TECH.length : TECH.filter((t) => t.group === g).length)
 
 const SOFT_SKILLS = [
   {
+    badge: 'Work Ethics',
+    accent: 'amber',
     title: 'Integritas & Amanah',
     desc: 'Menjunjung tinggi kejujuran, tanggung jawab, dan etika kerja yang kuat dalam setiap proyek maupun kolaborasi tim.',
     points: [
-      'Komitmen tinggi pada kualitas kode & deadline', 
-      'Transparan dalam progress dan kendala teknis', 
+      'Komitmen tinggi pada kualitas kode & deadline',
+      'Transparan dalam progress dan kendala teknis',
       'Bertanggung jawab penuh atas maintainability sistem',
       'Menjaga kerahasiaan data serta keamanan aset digital klien',
-      'Konsisten menjunjung tinggi etika profesional dalam setiap kolaborasi'
+      'Konsisten menjunjung etika profesional',
     ],
+    footer: 'Core Principle',
   },
   {
+    badge: 'Collaboration',
+    accent: 'blue',
     title: 'Adaptabilitas & Problem Solving',
     desc: 'Cepat beradaptasi dengan teknologi baru, teliti dalam debugging, serta solutif dalam menghadapi tantangan teknis maupun kerja tim.',
     points: [
-      'Cepat mempelajari tech stack & arsitektur baru', 
-      'Analitis dan terstruktur dalam proses debugging', 
+      'Cepat mempelajari tech stack & arsitektur baru',
+      'Analitis dan terstruktur dalam proses debugging',
       'Berorientasi pada solusi saat menghadapi blocker',
-      'Fleksibel dan tanggap dalam menyesuaikan alur kerja di tengah perubahan project',  
-      'Proaktif mengeksplorasi praktik terbaik (best practices) untuk efisiensi kode'  
+      'Fleksibel dan tanggap dalam menyesuaikan alur kerja',
+      'Proaktif mengeksplorasi best practices',
     ],
+    footer: 'Team Player',
   },
 ]
 
-function TechCard({ tech, index }) {
-  const [on, setOn] = useState(false)
+const ACCENT = {
+  amber: { badge: 'bg-amber-500/10 text-amber-700 dark:text-amber-400', dot: 'bg-amber-500' },
+  blue: { badge: 'bg-blue-500/10 text-blue-700 dark:text-blue-400', dot: 'bg-blue-500' },
+}
+
+/* ============================================================
+   TechOrbit — symmetric tilted ellipse, slightly larger
+   ============================================================ */
+function TechOrbit({ items }) {
+  const stageRef = useRef(null)
+  const sizeRef = useRef({ w: 720, h: 360 })
+  const cleanupRef = useRef(null)
+  const velocityRef = useRef(0)
+  const dragRef = useRef(null)
+  const didDragRef = useRef(false)
+
+  const [size, setSize] = useState(sizeRef.current)
+  const [angleOffset, setAngleOffset] = useState(-Math.PI / 2)
+  const [hovered, setHovered] = useState(null)
+
+  useEffect(() => { sizeRef.current = size }, [size])
 
   useEffect(() => {
-    const t = setTimeout(() => setOn(true), 30 + index * 55)
-    return () => clearTimeout(t)
-  }, [index])
+    const el = stageRef.current
+    if (!el) return
+    const ro = new ResizeObserver(([entry]) => {
+      const r = entry.contentRect
+      if (r.width > 0 && r.height > 0) setSize({ w: r.width, h: r.height })
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
-    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+  useEffect(() => () => { if (cleanupRef.current) cleanupRef.current() }, [])
+
+  useEffect(() => {
+    let raf
+    let lastT = performance.now()
+    const loop = (t) => {
+      const dt = Math.min((t - lastT) / 1000, 0.05)
+      lastT = t
+      if (!dragRef.current) {
+        velocityRef.current *= Math.pow(0.93, dt * 60)
+        if (Math.abs(velocityRef.current) < 0.002) velocityRef.current = 0
+        const delta = (velocityRef.current + 0.22) * dt
+        if (Math.abs(delta) > 0.00001) setAngleOffset((prev) => prev + delta)
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
+  const onPointerDown = (e) => {
+    if (e.button !== 0) return
+    didDragRef.current = false
+    dragRef.current = { lastX: e.clientX, downX: e.clientX, moved: false }
+
+    const onMove = (ev) => {
+      const d = dragRef.current
+      if (!d) return
+      const dx = ev.clientX - d.lastX
+      d.lastX = ev.clientX
+      if (Math.abs(ev.clientX - d.downX) > 5) d.moved = true
+      const angleDelta = (dx / Math.max(sizeRef.current.w, 1)) * Math.PI * 2
+      setAngleOffset((prev) => prev + angleDelta)
+      velocityRef.current = angleDelta * 40
+    }
+    const onUp = () => {
+      const d = dragRef.current
+      if (d) didDragRef.current = d.moved
+      dragRef.current = null
+      document.removeEventListener('pointermove', onMove)
+      document.removeEventListener('pointerup', onUp)
+      document.removeEventListener('pointercancel', onUp)
+      cleanupRef.current = null
+    }
+    cleanupRef.current = () => {
+      document.removeEventListener('pointermove', onMove)
+      document.removeEventListener('pointerup', onUp)
+      document.removeEventListener('pointercancel', onUp)
+    }
+    document.addEventListener('pointermove', onMove)
+    document.addEventListener('pointerup', onUp)
+    document.addEventListener('pointercancel', onUp)
   }
+
+  /* ── GEOMETRY ──
+     rx bumped 0.40 → 0.43 (orbit wider)
+     ry/rx stays 135/430 ≈ 0.314 (still "tidur")
+     tilt stays −4° */
+  const cx = size.w / 2
+  const cy = size.h / 2
+  const rx = size.w * 0.43
+  const ry = rx * (135 / 430)
+  const TILT_DEG = -4
+  const TILT_RAD = (TILT_DEG * Math.PI) / 180
+  const cosTilt = Math.cos(TILT_RAD)
+  const sinTilt = Math.sin(TILT_RAD)
+
+  const caption = hovered ? `${hovered.name} — ${hovered.group}` : 'Tech Stack'
 
   return (
     <div
-      onMouseMove={onMove}
-      className={`group relative overflow-hidden rounded-xl border border-black/15 bg-white p-3.5 sm:p-4 transition-[transform,opacity,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-black/40 hover:shadow-xl dark:border-white/10 dark:bg-[#181b24] dark:hover:border-white/30 flex flex-col justify-between ${
-        on ? 'opacity-100' : 'translate-y-3 opacity-0'
-      }`}
+      ref={stageRef}
+      onPointerDown={onPointerDown}
+      role="region"
+      aria-roledescription="interactive 3D carousel"
+      aria-label="Technology stack orbit"
+      className="relative h-full w-full cursor-grab touch-none select-none active:cursor-grabbing"
     >
-      <span
+      {/* Symmetric tilted ellipse */}
+      <svg
+        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+        viewBox={`0 0 ${size.w || 1} ${size.h || 1}`}
+        preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: `radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), ${tech.glow}33, transparent 70%)` }}
-      />
-      <div className="relative">
-        <div className="flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-black/5 p-2 shadow-sm transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-110 dark:bg-white/5 mx-auto">
-          <img src={tech.iconUrl} alt={tech.name} className="h-full w-full object-contain" />
-        </div>
-        <h4 className="mt-3 text-xs sm:text-sm font-semibold text-center">{tech.name}</h4>
+      >
+        <defs>
+          <linearGradient id="tech-orbit-ring" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#94a3b8" stopOpacity="0.1" />
+            <stop offset="50%" stopColor="#94a3b8" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#94a3b8" stopOpacity="0.1" />
+          </linearGradient>
+        </defs>
+        <ellipse
+          cx={cx}
+          cy={cy}
+          rx={rx}
+          ry={ry}
+          fill="none"
+          stroke="url(#tech-orbit-ring)"
+          strokeWidth="1.5"
+          transform={`rotate(${TILT_DEG} ${cx} ${cy})`}
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
+      {/* Center label */}
+      <div className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-4 text-center">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gray-400 dark:text-slate-500">
+          Stack
+        </p>
+        <h3 className="mt-2 min-h-[1.2em] text-lg font-bold tracking-tight text-gray-900 dark:text-white sm:text-xl">
+          {caption}
+        </h3>
+      </div>
+
+      {/* Orbiting icons — no box wrapper */}
+      {items.map((item, i) => {
+        const theta = angleOffset + (i / items.length) * Math.PI * 2
+        const sinT = Math.sin(theta)
+        const cosT = Math.cos(theta)
+
+        const rawX = cosT * rx
+        const rawY = sinT * ry
+        const x = cx + rawX * cosTilt - rawY * sinTilt
+        const y = cy + rawX * sinTilt + rawY * cosTilt
+
+        // Wider depth range → front looks noticeably larger, back smaller
+        const scale = 0.78 + (sinT + 1) * 0.18   // 0.78 .. 1.14
+        const opacity = 0.55 + (sinT + 1) * 0.225
+        const zIndex = Math.round((sinT + 1) * 25)
+
+        return (
+          <button
+            key={item.name}
+            type="button"
+            onPointerEnter={() => setHovered(item)}
+            onPointerLeave={() => setHovered(null)}
+            onFocus={() => setHovered(item)}
+            onBlur={() => setHovered(null)}
+            aria-label={`${item.name} (${item.group})`}
+            tabIndex={-1}
+            className="absolute flex flex-col items-center gap-1 focus:outline-none group"
+            style={{
+              left: `${x}px`,
+              top: `${y}px`,
+              transform: `translate(-50%, -50%) scale(${scale})`,
+              opacity,
+              zIndex: zIndex + 1,
+            }}
+          >
+            <img
+              src={item.iconUrl}
+              alt=""
+              draggable={false}
+              className="h-10 w-10 object-contain drop-shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:drop-shadow-[0_6px_14px_rgba(0,0,0,0.25)] dark:group-hover:drop-shadow-[0_6px_14px_rgba(0,0,0,0.6)] sm:h-11 sm:w-11"
+            />
+            <span className="whitespace-nowrap text-[10px] font-medium text-gray-700 dark:text-slate-300 sm:text-[11px]">
+              {item.name}
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/* ============================================================
+   SoftSkillCard — compact, minimal
+   ============================================================ */
+function SoftSkillCard({ skill, index }) {
+  const accent = ACCENT[skill.accent]
+  return (
+    <div className="flex h-full flex-col rounded-2xl border border-black/10 bg-gray-50 p-4 transition-colors hover:border-black/20 dark:border-white/10 dark:bg-[#12141c] dark:hover:border-white/20 sm:p-5">
+      <div className="flex items-center justify-between">
+        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${accent.badge}`}>
+          {skill.badge}
+        </span>
+        <span className="font-mono text-[10px] opacity-30">{String(index + 1).padStart(2, '0')}</span>
+      </div>
+
+      <h3 className="mt-2.5 text-sm font-bold tracking-tight sm:text-base">{skill.title}</h3>
+      <p className="mt-1 text-[11px] leading-relaxed text-gray-600 dark:text-slate-400 sm:text-xs">
+        {skill.desc}
+      </p>
+
+      <ul className="mt-2.5 space-y-1 border-t border-black/5 pt-2.5 dark:border-white/10">
+        {skill.points.map((pt, i) => (
+          <li key={i} className="flex items-start gap-1.5 text-[10px] leading-relaxed text-gray-700 dark:text-slate-300 sm:text-[11px]">
+            <span className={`mt-1 h-1 w-1 flex-shrink-0 rounded-full ${accent.dot}`} />
+            <span>{pt}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-auto pt-2.5">
+        <span className="text-[9px] font-medium uppercase tracking-wider text-gray-400 dark:text-slate-500">
+          {skill.footer}
+        </span>
       </div>
     </div>
   )
 }
 
+/* ============================================================
+   Section
+   ============================================================ */
 export default function Skills() {
-  const [group, setGroup] = useState('All')
   const [titleRef, typed] = useTypewriter('What I Can Do')
-  const [hasEntered, setHasEntered] = useState(false)
-  const sectionRef = useRef(null)
-  const list = group === 'All' ? TECH : TECH.filter((t) => t.group === group)
-
-  // Mengembalikan threshold ke 0.3 agar responsif dan langsung aktif mulus saat masuk viewport
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasEntered(true)
-        } else {
-          setHasEntered(false)
-        }
-      },
-      { threshold: 0.3 }
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current)
-      }
-    }
-  }, [])
-
-  // Helper render teks per kata berurutan dari atas ke bawah secara perlahan
-  const renderSequentialText = (text, startDelay) => {
-    const words = text.split(' ')
-    return words.map((word, i) => {
-      const delay = startDelay + i * 55
-      return (
-        <span
-          key={i}
-          style={{ transitionDelay: `${delay}ms` }}
-          className={`inline-block mr-1 transition-colors duration-1000 ease-out ${
-            hasEntered 
-              ? 'text-gray-900 dark:text-white font-medium' 
-              : 'text-gray-400/40 dark:text-slate-700/60 select-none'
-          }`}
-        >
-          {word}
-        </span>
-      )
-    })
-  }
 
   return (
     <section
-      ref={sectionRef}
       id="skills"
       className="relative isolate overflow-hidden bg-white px-5 py-24 text-gray-900 transition-colors duration-300 dark:bg-[#0b0d12] dark:text-white sm:px-8"
     >
       <LineBackground variant="flow" />
-      
+
       <div className="relative z-10 mx-auto max-w-6xl">
         <Reveal>
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gray-500 dark:text-slate-400">Expertise & Skills</p>
-          <h2 ref={titleRef} aria-label="What I Can Do" className="mt-3 min-h-[1.15em] text-4xl font-extrabold tracking-tight sm:text-6xl">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gray-500 dark:text-slate-400">
+            Expertise & Skills
+          </p>
+          <h2
+            ref={titleRef}
+            aria-label="What I Can Do"
+            className="mt-3 min-h-[1.15em] text-4xl font-extrabold tracking-tight sm:text-6xl"
+          >
             <span aria-hidden="true">{typed}</span>
             <span aria-hidden="true" className="ml-1 inline-block select-none animate-blink font-light text-gray-400 dark:text-slate-400">|</span>
           </h2>
@@ -220,116 +320,28 @@ export default function Skills() {
           </p>
         </Reveal>
 
-        {/* Layout 3 Kotak Utama */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          
-          {/* KOTAK BESAR 1 (KIRI): Tech Stack & Filter */}
-          <Reveal delay={100} className="rounded-3xl border border-black/10 bg-gray-50 p-6 dark:border-white/10 dark:bg-[#12141c] sm:p-8 flex flex-col justify-between shadow-xl">
-            <div>
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold tracking-tight">Tech Stack</h3>
-                <span className="text-xs font-medium text-gray-500 dark:text-slate-400">Technologies & Tools</span>
-              </div>
-
-              {/* Filter */}
-              <div role="tablist" aria-label="Filter teknologi" className="mt-6 flex flex-wrap gap-2">
-                {GROUPS.map((g) => {
-                  const active = g === group
-                  return (
-                    <button
-                      key={g}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setGroup(g)}
-                      className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-300 ${
-                        active
-                          ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
-                          : 'border-black/10 text-gray-600 hover:border-black/30 hover:text-black dark:border-white/15 dark:text-slate-300 dark:hover:border-white/40 dark:hover:text-white'
-                      }`}
-                    >
-                      {g} <span className="ml-1 opacity-50">{countOf(g)}</span>
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Grid Tech Cards */}
-              <div key={group} className="mt-6 grid grid-cols-3 gap-3">
-                {list.map((t, i) => <TechCard key={t.name} tech={t} index={i} />)}
-              </div>
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-stretch">
+          {/* Left — orbit, slightly taller floor */}
+          <Reveal delay={100} className="flex flex-col">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-lg font-bold tracking-tight">Tech Stack</h3>
+              <span className="text-xs font-medium text-gray-500 dark:text-slate-400">
+                {TECH.length} technologies
+              </span>
+            </div>
+            <div className="min-h-[360px] flex-1">
+              <TechOrbit items={TECH} />
             </div>
           </Reveal>
 
-          {/* KANAN: 2 Kotak Solid untuk Soft Skills */}
-          <div className="flex flex-col gap-6">
-            
-            {/* KOTAK BESAR 2 (KANAN ATAS) */}
-            <div className="h-full rounded-3xl border border-black/10 bg-gray-50 p-6 dark:border-white/10 dark:bg-[#12141c] sm:p-8 flex flex-col justify-between shadow-xl">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl">{SOFT_SKILLS[0].icon}</span>
-                  <span className="rounded-full bg-black/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider dark:bg-white/10">Work Ethics</span>
-                </div>
-                <h3 className="mt-6 text-xl font-bold tracking-tight">{SOFT_SKILLS[0].title}</h3>
-                
-                <div className="mt-4 space-y-3">
-                  <p className="text-sm leading-relaxed">
-                    {renderSequentialText(SOFT_SKILLS[0].desc, 150)}
-                  </p>
-
-                  <ul className="space-y-2 border-t border-black/5 pt-3 dark:border-white/10">
-                    {SOFT_SKILLS[0].points.map((pt, idx) => {
-                      const lineBaseDelay = 700 + idx * 350
-                      return (
-                        <li key={idx} className="flex items-center text-xs">
-                          <span className="mr-2 h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0" />
-                          <div>{renderSequentialText(pt, lineBaseDelay)}</div>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              </div>
-              <div className="mt-6 border-t border-black/5 pt-4 dark:border-white/10">
-                <span className="text-xs font-medium text-gray-500 dark:text-slate-400">Core Principle</span>
-              </div>
-            </div>
-
-            {/* KOTAK BESAR 3 (KANAN BAWAH) */}
-            <div className="h-full rounded-3xl border border-black/10 bg-gray-50 p-6 dark:border-white/10 dark:bg-[#12141c] sm:p-8 flex flex-col justify-between shadow-xl">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl">{SOFT_SKILLS[1].icon}</span>
-                  <span className="rounded-full bg-black/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider dark:bg-white/10">Collaboration</span>
-                </div>
-                <h3 className="mt-6 text-xl font-bold tracking-tight">{SOFT_SKILLS[1].title}</h3>
-                
-                <div className="mt-4 space-y-3">
-                  <p className="text-sm leading-relaxed">
-                    {renderSequentialText(SOFT_SKILLS[1].desc, 300)}
-                  </p>
-
-                  <ul className="space-y-2 border-t border-black/5 pt-3 dark:border-white/10">
-                    {SOFT_SKILLS[1].points.map((pt, idx) => {
-                      const lineBaseDelay = 850 + idx * 350
-                      return (
-                        <li key={idx} className="flex items-center text-xs">
-                          <span className="mr-2 h-1.5 w-1.5 rounded-full bg-blue-500 flex-shrink-0" />
-                          <div>{renderSequentialText(pt, lineBaseDelay)}</div>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              </div>
-              <div className="mt-6 border-t border-black/5 pt-4 dark:border-white/10">
-                <span className="text-xs font-medium text-gray-500 dark:text-slate-400">Team Player</span>
-              </div>
-            </div>
-
+          {/* Right — 2 compact cards, auto-stretch via flex-1 */}
+          <div className="flex flex-col gap-4">
+            {SOFT_SKILLS.map((skill, i) => (
+              <Reveal key={skill.title} delay={200 + i * 100} className="flex-1">
+                <SoftSkillCard skill={skill} index={i} />
+              </Reveal>
+            ))}
           </div>
-
         </div>
       </div>
     </section>
